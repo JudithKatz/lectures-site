@@ -139,8 +139,8 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .numsec{padding:56px 0 52px}
 .numsec .nums{border-top:0}
 .nums div:first-child{border-inline-start:0}
-.moments{grid-template-columns:420px 1fr}
-@media (max-width:860px){.moments{grid-template-columns:1fr}}
+.moments .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media (max-width:860px){.moments .quotes{grid-template-columns:1fr}}
 .wall img{height:420px}
 @media (max-width:760px){.wall img{height:240px}}
 .about{display:grid;grid-template-columns:1fr 1fr;background:var(--aub);color:var(--cream2);min-height:620px}
@@ -221,6 +221,18 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 }
 .hero .dl{padding:8px 0}
 .aboutlinks a,.shots a span{padding:6px 0;display:inline-block}
+.series{margin-top:28px;padding:28px 30px;border-radius:18px;background:var(--paper);border:2px solid var(--aub);display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.series h3{font-size:clamp(26px,3vw,34px);font-weight:900;margin:4px 0 6px}.series p{margin:0;color:var(--ink2);max-width:64ch}
+.series .rec{display:inline-block;font-family:var(--h);font-weight:800;font-size:14px;color:var(--aub);background:var(--peach);padding:3px 12px;border-radius:999px}
+.h2b{margin-top:70px}
+@media (prefers-reduced-motion:no-preference){
+ .hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+ .hero p.sub{animation:rise .9s .25s cubic-bezier(.2,.7,.2,1) both}
+ .hero .acts,.hero .dl{animation:rise .9s .45s cubic-bezier(.2,.7,.2,1) both}
+ .hero>video{animation:reveal 1.6s .15s ease both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 /* logos */
 .logos{background:var(--paper);padding:44px 0 40px;border-bottom:1px solid var(--line)}
 .logos p{font-family:var(--h);font-weight:700;font-size:15px;color:var(--ink2);text-align:center;margin:0 0 22px}
@@ -293,7 +305,7 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .dark .lc .add{background:var(--peach);color:#2A1206}
 
 /* moments */
-.moments{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center}
+.moments{display:block}
 .phone{border-radius:28px;overflow:hidden;aspect-ratio:9/16;background:#000;box-shadow:0 30px 60px -20px rgba(49,17,62,.45)}
 .phone video{width:100%;height:100%;object-fit:cover}
 .quotes{display:grid;gap:26px}
@@ -457,7 +469,6 @@ footer a{color:var(--onDark2)}
 
 <section class="sec" aria-label="רגעים מהרצאות">
   <div class="wrap moments">
-    <div class="phone"><video src="media/reel.mp4" poster="media/reel.jpg" muted loop playsinline autoplay preload="metadata" aria-label="קטעים מהרצאות של יהודית"></video></div>
     <div>
       <h2>מה אומרים אחרי</h2>
       <div class="quotes" style="margin-top:30px">
@@ -471,8 +482,18 @@ footer a{color:var(--onDark2)}
   </div>
 </section>
 
+<section class="sec dark" aria-label="סרטונים">
+  <div class="wrap">
+    <h2>רוצים להתרשם לפני?</h2>
+    <p class="lede">חצי דקה מהבמה, מהטלוויזיה ומהכלים. לחיצה מפעילה עם סאונד.</p>
+    <div class="reels" id="reels"></div>
+    <h3 class="morev">הרצאות מלאות וקטעים ארוכים</h3>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
 <section class="about" id="about">
-  <div class="aboutimg"><img src="media/l6.jpg" alt="יהודית כץ מרצה על במת כנס" loading="lazy"></div>
+  <div class="aboutimg"><img src="media/kit/k0.jpg" alt="יהודית כץ מרצה על במה" loading="lazy"></div>
   <div class="abouttx">
     <h2>מי זאת יהודית כץ</h2>
     <p>כבר יותר מעשור אני לוקחת מחקרים מעולמות הפסיכולוגיה ומדעי המוח, והופכת אותם לסיפורים, כלים ותרגילים שאפשר להשתמש בהם בעבודה ובחיים. בהרצאות אני עוזרת לאנשים לקבל החלטות, להסתגל לשינוי, לעבוד טוב יותר בלי להישחק, ולמצוא יותר משמעות בקריירה שלהם.</p>
@@ -491,21 +512,19 @@ footer a{color:var(--onDark2)}
 <section class="sec" id="formats" style="background:var(--cream2)">
   <div class="wrap">
     <h2>איך אפשר לעבוד יחד</h2>
+    <div class="series">
+      <div><span class="rec">המסלול שהכי משתלם לארגון</span><h3>סדרה שנתית</h3><p>שלושה או ארבעה מפגשים לאורך השנה סביב אתגר אחד של הארגון. מפגש פתיחה בכנס או במליאה, ואחריו הרצאות וסדנאות שבונות על אותו ציר, כדי שהכלים באמת ייכנסו לשגרה.</p></div>
+      <button class="btn ink" type="button" id="seriesBtn">לבנות סדרה לארגון</button>
+    </div>
     <ul class="fmts">
       <li><b>הרצאה</b><span>פרונטלית או אונליין, עד שעה וחצי</span></li>
       <li><b>סדנת עומק</b><span>קבוצה מצומצמת ותרגול, 3 או 6 שעות</span></li>
       <li><b>כנס או מליאה</b><span>הרצאת פתיחה לאירועים גדולים</span></li>
-      <li><b>סדרה או חבילה שנתית</b><span>כמה מפגשים סביב אתגר אחד</span></li>
-      <li><b>פודקאסט לייב</b><span>שיחה מול קהל עם אורח</span></li>
+            <li><b>פודקאסט לייב</b><span>שיחה מול קהל עם אורח</span></li>
       <li><b>ליווי מנהלים</b><span>אישי או קבוצתי</span></li>
       <li><b>הרצאה מוקלטת</b><span>צפייה לכל העובדים, עם גישה לחודש</span></li>
     </ul>
-  </div>
-</section>
-
-<section class="sec" id="gifts" style="background:var(--cream)">
-  <div class="wrap">
-    <h2>מתנה לעובדים</h2>
+    <h2 id="gifts" class="h2b">מתנה לעובדים</h2>
     <p class="lede">לחג, ליום הולדת, ללידה או לסיום פרויקט. מתנה שממשיכה לעבוד גם אחרי שפותחים אותה.</p>
     <div class="gifts">
       <div class="gift"><h3>הספר ״חושבים טוב״</h3><p>רב-המכר, לכל עובד או לצוות שלם. 45 ₪ + מע״מ לעותק, ובהזמנות גדולות המחיר יורד.</p><a class="btn ink" href="#bookcalc">כמה עותקים?</a></div>
@@ -526,15 +545,7 @@ footer a{color:var(--onDark2)}
   </div>
 </section>
 
-<section class="sec dark" aria-label="סרטונים">
-  <div class="wrap">
-    <h2>רוצים להתרשם לפני?</h2>
-    <p class="lede">חצי דקה מהבמה, מהטלוויזיה ומהכלים. לחיצה מפעילה עם סאונד.</p>
-    <div class="reels" id="reels"></div>
-    <h3 class="morev">הרצאות מלאות וקטעים ארוכים</h3>
-    <div class="vids" id="vids"></div>
-  </div>
-</section>
+
 <section class="sec" id="public" style="background:var(--paper)">
   <div class="wrap">
     <h2>הרצאות פתוחות לקהל</h2>
@@ -544,8 +555,8 @@ footer a{color:var(--onDark2)}
       <div class="pubcard" id="pubSeries"><h3>חושבים טוב לייב בירושלים</h3><p>שיחות מול קהל עם אורחים, בבית העם בירושלים.</p></div>
     </div>
     <div class="joint">
-      <div><h3>הרצאת אונליין משותפת לארגונים</h3><p>פעם ברבעון, הרצאת אונליין שמיועדת לארגונים. כל ארגון רוכש מקומות לצוות שלו, בלי להזמין הרצאה שלמה. מתאים לצוותים קטנים ולתקציב מצומצם.</p></div>
-      <button class="btn ink" type="button" id="jointBtn">לשריין מקומות</button>
+      <div><h3>בקרוב: הרצאת אונליין משותפת לארגונים</h3><p>הרצאת אונליין שמיועדת לארגונים, שבה כל ארגון רוכש מקומות לצוות שלו, בלי להזמין הרצאה שלמה. מתאים לצוותים קטנים ולתקציב מצומצם. השאירו פרטים ונעדכן כשייקבע תאריך.</p></div>
+      <button class="btn ink" type="button" id="jointBtn">לקבל עדכון</button>
     </div>
   </div>
 </section>
@@ -581,10 +592,10 @@ footer a{color:var(--onDark2)}
         <label data-p="me">איש קשר במתנ״ס או בספרייה<input name="contact"></label>
         <label data-p="org public small agency">תאריך משוער<input name="date" type="date"></label>
         <label data-p="org public small agency">כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–50</option><option>50–250</option><option>יותר מ-250</option></select></label>
-        <div class="full" data-p="org small agency"><label style="margin-bottom:6px">מה מעניין אתכם? <span class="hint">אפשר לסמן כמה, או לא לסמן בכלל</span></label><div class="seg"><label><input type="checkbox" name="fmt" value="הרצאה"> הרצאה</label><label><input type="checkbox" name="fmt" value="סדנה"> סדנה</label><label><input type="checkbox" name="fmt" value="הרצאה מוקלטת"> מוקלטת</label><span class="sep"></span><label><input type="checkbox" name="mode" value="פרונטלי"> פרונטלי</label><label><input type="checkbox" name="mode" value="אונליין"> אונליין</label><span class="sep"></span><label><input type="checkbox" name="lang" value="עברית"> עברית</label><label><input type="checkbox" name="lang" value="אנגלית"> אנגלית</label></div></div>
+        <div class="full" data-p="org small agency"><label style="margin-bottom:6px">מה מעניין אתכם? <span class="hint">אפשר לסמן כמה, או לא לסמן בכלל</span></label><div class="seg"><label><input type="checkbox" name="fmt" value="הרצאה"> הרצאה</label><label><input type="checkbox" name="fmt" value="סדנה"> סדנה</label><label><input type="checkbox" name="fmt" value="הרצאה מוקלטת"> מוקלטת</label><label><input type="checkbox" name="fmt" value="סדרה שנתית"> סדרה</label><span class="sep"></span><label><input type="checkbox" name="mode" value="פרונטלי"> פרונטלי</label><label><input type="checkbox" name="mode" value="אונליין"> אונליין</label><span class="sep"></span><label><input type="checkbox" name="lang" value="עברית"> עברית</label><label><input type="checkbox" name="lang" value="אנגלית"> אנגלית</label></div></div>
         <label data-p="org public small agency">עיר / מקום<input name="place"></label>
         <label data-p="org public small agency">מה האירוע או המטרה?<input name="goal"></label>
-        <label data-p="org public small">תקציב משוער<input name="budget"></label>
+        <label data-p="org public small">יש תקציב מאושר?<select name="budget"><option value="">בחירה</option><option>כן</option><option>בבדיקה</option><option>עוד לא</option></select></label>
         <label class="full">משהו נוסף שחשוב שנדע?<textarea name="msg" rows="3"></textarea></label>
         <div class="send">
           <button class="btn ink" type="submit" data-via="send">שליחת הפנייה</button>
@@ -613,22 +624,6 @@ footer a{color:var(--onDark2)}
   </div>
 </section>
 
-<section class="sec" id="news" style="background:var(--cream2)">
-  <div class="wrap newsw">
-    <div>
-      <h2>להישאר בקשר</h2>
-      <p class="lede">שני ניוזלטרים, תבחרו מה מתאים לכם.</p>
-      <div class="ntabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" data-n="org"><b>לארגונים</b><span>הרצאות חדשות, תאריכים פנויים ורעיונות לאירועים. כמה פעמים בשנה.</span></button>
-        <button type="button" role="tab" aria-selected="false" data-n="pub"><b>לקהל הרחב</b><span>כלים מהפודקאסט ומהמחקר, ישר למייל. 19,000 מנויים.</span></button>
-      </div>
-    </div>
-    <div class="nbox">
-      <form id="nOrg"><label>שם<input name="name" required autocomplete="name"></label><label>מייל<input name="email" type="email" required autocomplete="email"></label><label>ארגון ותפקיד<input name="org"></label><button class="btn ink" type="submit">להצטרפות</button><p class="note" id="nNote"></p></form>
-      <div id="nPub" hidden></div>
-    </div>
-  </div>
-</section>
 
 <section class="sec dark" id="kit">
   <div class="wrap">
@@ -646,6 +641,23 @@ footer a{color:var(--onDark2)}
         <li>בהרצאות עם תרגול: דף ועט לכל משתתף</li>
         <li>אונליין: עדיף Zoom, זימון ל-hi@judithkatz.me, ובדיקה 15 דקות לפני עם הרשאת co-host</li>
       </ul></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" style="background:var(--cream2)">
+  <div class="wrap newsw">
+    <div>
+      <h2>להישאר בקשר</h2>
+      <p class="lede">שני ניוזלטרים, תבחרו מה מתאים לכם.</p>
+      <div class="ntabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-n="org"><b>לארגונים</b><span>הרצאות חדשות, תאריכים פנויים ורעיונות לאירועים. כמה פעמים בשנה.</span></button>
+        <button type="button" role="tab" aria-selected="false" data-n="pub"><b>לקהל הרחב</b><span>כלים מהפודקאסט ומהמחקר, ישר למייל. 19,000 מנויים.</span></button>
+      </div>
+    </div>
+    <div class="nbox">
+      <form id="nOrg"><label>שם<input name="name" required autocomplete="name"></label><label>מייל<input name="email" type="email" required autocomplete="email"></label><label>ארגון ותפקיד<input name="org"></label><button class="btn ink" type="submit">להצטרפות</button><p class="note" id="nNote"></p></form>
+      <div id="nPub" hidden></div>
     </div>
   </div>
 </section>
@@ -827,7 +839,7 @@ renderWorlds('all');
 $('vids').innerHTML=VIDS.map(v=>'<button type="button" class="vid" data-vid="'+v[0]+'"><div class="th"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div><b>'+esc(v[1])+'</b><span>'+esc(v[2])+'</span></button>').join('');
 
 /* books */
-function bk(){const n=+$('bk').value;$('bkn').textContent=n;$('bkt').innerHTML=n>=200?'בכמות כזאת המחיר לעותק יורד <small>· נשלח הצעה מותאמת</small>':(n*45).toLocaleString('he-IL')+' ₪ + מע״מ <small>· '+n+' עותקים</small>'}
+function bk(){const n=+$('bk').value;$('bkn').textContent=n;$('bkt').innerHTML='עד '+(n*45).toLocaleString('he-IL')+' ₪ + מע״מ <small>· '+n+' עותקים. בכמויות גדולות המחיר לעותק יורד</small>'}
 $('bk').addEventListener('input',bk);bk();
 $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספרים לבקשה');$('bkadd').textContent='✓ נוסף לבקשה'});
 
@@ -842,7 +854,8 @@ $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספ�
  $('shots').innerHTML=SHOTS.map(([f,c])=>'<a href="media/'+f+'.jpg" download><img src="media/'+f+(f.startsWith('kit/')?'_t':'')+'.jpg" alt="'+esc(c)+'" loading="lazy"><span>'+esc(c)+'</span></a>').join('');
 })();
 /* gifts, reels, newsletter */
-$('jointBtn').addEventListener('click',()=>{setPath('small');const m=document.querySelector('#form [name=msg]');const t='מעוניינים במקומות בהרצאת האונליין המשותפת לארגונים. כמה משתתפים: ';if(m&&!m.value.includes('המשותפת'))m.value=(m.value?m.value+'\n':'')+t;gc('הרצאה משותפת');$('request').scrollIntoView({behavior:'smooth'})});
+$('seriesBtn').addEventListener('click',()=>{setPath('org');const c=document.querySelector('#form input[value="סדרה שנתית"]');if(c)c.checked=true;const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes('סדרה'))m.value=(m.value?m.value+'\n':'')+'מעוניינים בסדרה שנתית. האתגר המרכזי שלנו: ';gc('סדרה שנתית');$('request').scrollIntoView({behavior:'smooth'})});
+$('jointBtn').addEventListener('click',()=>{setPath('small');const m=document.querySelector('#form [name=msg]');const t='מעוניינים בהרצאת האונליין המשותפת לארגונים. כמה משתתפים בערך: ';if(m&&!m.value.includes('המשותפת'))m.value=(m.value?m.value+'\n':'')+t;gc('הרצאה משותפת');$('request').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{setPath('org');const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes(b.dataset.gift))m.value=(m.value?m.value+'\n':'')+'מתנה לעובדים: '+b.dataset.gift+'. כמות משוערת: ';gc('מתנה: '+b.dataset.gift);$('request').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.querySelector('#form [name=name]').focus({preventScroll:true}),600)}));
 const REELS=[['tv','מה זה בכלל אומץ?','שיעור פרטי, חדשות 12'],['ted','The Courage to Create Your Life','TEDx, באנגלית'],['stage2','צעד קטן בתוך מעגל ההשפעה','על הבמה, כנס UXI'],['google','Being relentlessly resourceful','Google לונדון, באנגלית'],['vaada','כן לחיים, למרות הכל','ועידת ישראל היום'],['zappa','לא רציונלי','זאפה תל אביב']];
 $('reels').innerHTML=REELS.map(([f,t,s])=>'<button type="button" class="reel" data-reel="'+f+'" aria-label="הפעלה: '+esc(t)+'"><video src="media/reels/'+f+'.mp4" poster="media/reels/'+f+'.jpg" playsinline preload="none"></video><span class="pl" aria-hidden="true">▶</span><span class="cap">'+esc(t)+'<small>'+esc(s)+'</small></span></button>').join('');
