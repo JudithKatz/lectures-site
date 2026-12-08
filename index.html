@@ -401,21 +401,80 @@ form .seg input{accent-color:var(--aub);margin:0}
 form .send{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 form .note{grid-column:1/-1;font-size:14px;color:var(--ink2);margin:0}
 @media (max-width:640px){form{grid-template-columns:1fr}}
+form .must{grid-column:1/-1;margin:0;border:2px solid var(--aub);border-radius:16px;padding:18px 18px 20px;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+form .must legend{font-family:var(--h);font-weight:800;font-size:15px;color:var(--aub);padding:0 8px}
+.req-tag{font-style:normal;font-size:12px;font-weight:800;background:var(--peach);color:#2A1206;border-radius:999px;padding:1px 9px;margin-inline-start:6px}
+.opt{font-style:normal;font-weight:500;font-size:13px;color:var(--ink2);margin-inline-start:4px}
+form label:has(.req-tag),form label:has(.opt){display:flex;flex-wrap:wrap;align-items:center;row-gap:6px}
+form label:has(.req-tag)>:is(input,select,textarea),form label:has(.opt)>:is(input,select,textarea){flex:1 1 100%;width:100%;box-sizing:border-box}
+.more{border:1.5px dashed var(--line);border-radius:16px;background:transparent}
+.more summary{cursor:pointer;list-style:none;padding:14px 18px;display:grid;gap:2px;position:relative;padding-inline-end:48px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";position:absolute;inset-inline-end:18px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--aub);color:var(--aub);display:grid;place-items:center;font-family:var(--h);font-weight:800;line-height:1}
+.more[open] summary::after{content:"−"}
+.more summary b{font-family:var(--h);font-weight:800;font-size:16px;color:var(--aub)}
+.more summary span{font-size:14px;color:var(--ink2)}
+.more summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:16px}
+.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:4px 18px 18px}
+.moregrid .full{grid-column:1/-1}
+@media (max-width:640px){form .must,.moregrid{grid-template-columns:1fr}}
+
 
 footer{padding:40px 0;font-family:var(--h);font-size:15px;color:var(--onDark2)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
 footer a{color:var(--onDark2)}
 .cred{font-size:12px;color:var(--ink2);margin-top:8px}
+
+/* mobile menu */
+.mnav{display:none}
+@media (max-width:760px){
+ .mnav{all:unset;display:inline-block;cursor:pointer;font-family:var(--h);font-weight:700;font-size:14px;color:var(--cream2);border:1.5px solid rgba(255,244,223,.5);border-radius:999px;padding:7px 14px}
+ .mnav:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ .top .wrap{gap:10px}.top .hcta{margin-inline-start:auto}
+ .top.open{background:rgba(34,9,43,.97)}
+ .top.open nav{display:grid;position:absolute;inset:72px 0 auto 0;background:rgba(34,9,43,.97);padding:6px 20px 18px;gap:0;box-shadow:0 14px 24px rgba(0,0,0,.3)}
+ .top.open nav a{font-size:18px;padding:13px 0;border-bottom:1px solid rgba(255,244,223,.12);color:var(--cream2)}
+}
+/* whatsapp */
+.wafab{all:unset;position:fixed;left:16px;bottom:16px;z-index:55;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:pointer}
+.wafab[hidden]{display:none}
+.wafab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (min-width:761px){.wafab{display:none!important}}
+.washeet{position:fixed;inset:0;z-index:70;background:rgba(34,9,43,.55);display:flex;align-items:flex-end}
+.washeet[hidden]{display:none}
+.washeet .in{position:relative;width:100%;background:var(--cream);border-radius:20px 20px 0 0;padding:24px 20px 26px;display:grid;grid-template-columns:1fr;gap:12px;animation:up .22s ease-out;max-height:92vh;overflow-y:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.washeet h3{margin:0;font-family:var(--h);font-weight:800;font-size:22px;color:var(--aub)}
+.washeet p{margin:0;font-size:15px;color:var(--ink2)}
+.washeet .x{all:unset;cursor:pointer;position:absolute;top:14px;left:16px;font-family:var(--h);font-weight:800;padding:6px 10px;color:var(--aub)}
+.washeet .btn{justify-self:stretch;text-align:center;background:#1E9E50;border-color:#1E9E50;color:#fff}
+@media (prefers-reduced-motion:reduce){.washeet .in{animation:none}}
+
+/* case stories */
+.cases{margin-top:70px}
+.cases>h2{margin-bottom:8px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:14px}
+.case .org{font-family:var(--h);font-weight:800;font-size:15px;color:var(--ink2)}
+.case h3{margin:0;font-family:var(--h);font-weight:800;font-size:22px;line-height:1.3;color:var(--aub)}
+.case dl{margin:0;display:grid;gap:10px}
+.case dt{font-family:var(--h);font-weight:800;font-size:14px;color:var(--aub)}
+.case dd{margin:0;font-size:16px;line-height:1.55}
+.case blockquote{margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:16px}
+.case blockquote p{margin:0 0 6px}
+.case cite{font-style:normal;font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
 
 <header class="top" id="top"><div class="wrap">
   <a class="brand" href="https://www.judithkatz.me/">יהודית כץ</a>
-  <nav aria-label="ניווט בעמוד">
-    <a href="#finder">מה מתאים לכם</a><a href="#catalog">ההרצאות</a><a href="#about">מי זאת יהודית</a><a href="#public">הרצאות פתוחות</a><a href="#faq">שאלות</a><a href="#kit">למארגנים</a>
+  <nav aria-label="ניווט בעמוד" id="topnav">
+    <a href="#finder">מה מתאים לכם</a><a href="#catalog">ההרצאות</a><a href="#formats">איך עובדים יחד</a><a href="#about">מי זאת יהודית</a><a href="#public">הרצאות פתוחות</a><a href="#faq">שאלות</a><a href="#kit">למארגנים</a>
   </nav>
   <a class="btn solid hcta" href="#request">להזמנת הרצאה</a>
+  <button class="mnav" type="button" id="mnav" aria-expanded="false" aria-controls="topnav">תפריט</button>
 </div></header>
 
 <section class="hero">
@@ -481,6 +540,7 @@ footer a{color:var(--onDark2)}
   <div class="wrap">
     <div class="wall" aria-label="רגעים מהרצאות"><div class="row" id="wall"></div></div>
   </div>
+  <div class="wrap cases" id="cases" hidden></div>
 </section>
 
 <section class="sec dark" aria-label="סרטונים">
@@ -493,22 +553,6 @@ footer a{color:var(--onDark2)}
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="aboutimg"><img src="media/kit/k5.jpg" alt="יהודית כץ בשיחה על במה" loading="lazy"></div>
-  <div class="abouttx">
-    <h2>מי זאת יהודית כץ</h2>
-    <p>כבר יותר מעשור אני לוקחת מחקרים מעולמות הפסיכולוגיה ומדעי המוח, והופכת אותם לסיפורים, כלים ותרגילים שאפשר להשתמש בהם בעבודה ובחיים. בהרצאות אני עוזרת לאנשים לקבל החלטות, להסתגל לשינוי, לעבוד טוב יותר בלי להישחק, ולמצוא יותר משמעות בקריירה שלהם.</p>
-    <ul class="creds">
-      <li><b>פסיכוביולוגיה ומדעי המוח</b> באוניברסיטה העברית, כולל מחקר נוירופסיכיאטרי</li>
-      <li><b>Coaching Psychology</b> באוניברסיטת תל אביב, <b>CBT וסכמה-תרפיה</b> באוניברסיטת חיפה</li>
-      <li><b>לשעבר המנהלת המקצועית</b> של מסלול הפסיכולוגיה החיובית בלהב פיתוח מנהלים</li>
-      <li><b>טורים</b> ב״הארץ״ וב״ידיעות אחרונות״</li>
-      <li><b>הפודקאסט ״חושבים טוב״</b>, ״פודקאסט השנה״ בגיקטיים 5 שנים ברציפות</li>
-      <li><b>רב-המכר ״חושבים טוב״</b>, זוכה פרסי הזהב והפלטינה</li>
-    </ul>
-    <div class="aboutlinks"><a href="https://podcast.judithkatz.me/">לפודקאסט</a><a href="https://book.judithkatz.me/">לספר</a></div>
-  </div>
-</section>
 
 <section class="sec" id="formats" style="background:var(--cream2)">
   <div class="wrap">
@@ -546,6 +590,23 @@ footer a{color:var(--onDark2)}
   </div>
 </section>
 
+<section class="about" id="about">
+  <div class="aboutimg"><img src="media/kit/k5.jpg" alt="יהודית כץ בשיחה על במה" loading="lazy"></div>
+  <div class="abouttx">
+    <h2>מי זאת יהודית כץ</h2>
+    <p>כבר יותר מעשור אני לוקחת מחקרים מעולמות הפסיכולוגיה ומדעי המוח, והופכת אותם לסיפורים, כלים ותרגילים שאפשר להשתמש בהם בעבודה ובחיים. בהרצאות אני עוזרת לאנשים לקבל החלטות, להסתגל לשינוי, לעבוד טוב יותר בלי להישחק, ולמצוא יותר משמעות בקריירה שלהם.</p>
+    <ul class="creds">
+      <li><b>פסיכוביולוגיה ומדעי המוח</b> באוניברסיטה העברית, כולל מחקר נוירופסיכיאטרי</li>
+      <li><b>Coaching Psychology</b> באוניברסיטת תל אביב, <b>CBT וסכמה-תרפיה</b> באוניברסיטת חיפה</li>
+      <li><b>לשעבר המנהלת המקצועית</b> של מסלול הפסיכולוגיה החיובית בלהב פיתוח מנהלים</li>
+      <li><b>טורים</b> ב״הארץ״ וב״ידיעות אחרונות״</li>
+      <li><b>הפודקאסט ״חושבים טוב״</b>, ״פודקאסט השנה״ בגיקטיים 5 שנים ברציפות</li>
+      <li><b>רב-המכר ״חושבים טוב״</b>, זוכה פרסי הזהב והפלטינה</li>
+    </ul>
+    <div class="aboutlinks"><a href="https://podcast.judithkatz.me/">לפודקאסט</a><a href="https://book.judithkatz.me/">לספר</a></div>
+  </div>
+</section>
+
 
 <section class="sec" id="public" style="background:var(--paper)">
   <div class="wrap">
@@ -566,7 +627,7 @@ footer a{color:var(--onDark2)}
 <section class="sec req" id="request">
   <div class="wrap">
     <h2>בואו נדבר</h2>
-    <p class="lede">ספרו לנו מי אתם, ונכוון אתכם למה שהכי מתאים. רק שם וטלפון הם חובה.</p>
+    <p class="lede">ספרו לנו מי אתם, ונכוון אתכם למה שהכי מתאים. רק שם וטלפון הם חובה, כל השאר רשות.</p>
     <ol class="steps"><li><b>משאירים פרטים</b><span>דקה, רק שם וטלפון חובה</span></li><li><b>ניצן חוזרת תוך יום עבודה</b><span>עם זמינות לתאריך והצעה</span></li><li><b>שיחת התאמה קצרה</b><span>כדי לדייק את ההרצאה לקהל שלכם</span></li></ol>
     <div class="paths" role="radiogroup" aria-label="מי פונה" id="paths">
       <button type="button" data-path="org" aria-checked="true" role="radio"><b>ארגון או חברה</b><span>הרצאה או סדנה לעובדים ולמנהלים</span></button>
@@ -583,21 +644,28 @@ footer a{color:var(--onDark2)}
         <p class="empty" id="chosenEmpty">עוד לא בחרתם הרצאה. אפשר לבחור למעלה, או פשוט לכתוב מה הצוות צריך ונציע.</p>
       </div>
       <form id="form" novalidate>
-        <label>שם מלא *<input name="name" required autocomplete="name"></label>
-        <label>טלפון *<input name="phone" required type="tel" autocomplete="tel" inputmode="tel"></label>
-        <label data-p="org public small agency">ארגון<input name="org" autocomplete="organization"></label>
-        <label data-p="org public small agency">תפקיד<input name="role" autocomplete="organization-title"></label>
-        <label data-p="org" class="full">סוג הארגון<select name="otype"><option value="">בחירה</option><option>הייטק וטכנולוגיה</option><option>פארמה, בריאות ורפואה</option><option>תעשייה ופיננסים</option><option>משרד ממשלתי או רשות</option><option>חינוך ואקדמיה</option><option>אחר</option></select></label>
-        <label class="full">מייל<input name="email" type="email" autocomplete="email"></label>
-        <label data-p="me">עיר<input name="city" placeholder="למשל באר שבע"></label>
-        <label data-p="me">איש קשר במתנ״ס או בספרייה<input name="contact"></label>
-        <label data-p="org public small agency">תאריך משוער<input name="date" type="date"></label>
-        <label data-p="org public small agency">כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–50</option><option>50–250</option><option>יותר מ-250</option></select></label>
-        <div class="full" data-p="org small agency"><label style="margin-bottom:6px">מה מעניין אתכם? <span class="hint">אפשר לסמן כמה, או לא לסמן בכלל</span></label><div class="seg"><label><input type="checkbox" name="fmt" value="הרצאה"> הרצאה</label><label><input type="checkbox" name="fmt" value="סדנה"> סדנה</label><label><input type="checkbox" name="fmt" value="הרצאה מוקלטת"> מוקלטת</label><label><input type="checkbox" name="fmt" value="סדרה שנתית"> סדרה</label><span class="sep"></span><label><input type="checkbox" name="mode" value="פרונטלי"> פרונטלי</label><label><input type="checkbox" name="mode" value="אונליין"> אונליין</label><span class="sep"></span><label><input type="checkbox" name="lang" value="עברית"> עברית</label><label><input type="checkbox" name="lang" value="אנגלית"> אנגלית</label></div></div>
-        <label data-p="org public small agency">עיר / מקום<input name="place"></label>
-        <label data-p="org public small agency">מה האירוע או המטרה?<input name="goal"></label>
-        <label data-p="org public small">כבר יש תקציב לאירוע?<select name="budget"><option value="">בחירה</option><option>כן</option><option>בתהליך</option><option>עוד לא יודעים</option></select></label>
-        <label class="full">משהו נוסף שחשוב שנדע?<textarea name="msg" rows="3"></textarea></label>
+        <fieldset class="must">
+          <legend>כדי שניצן תוכל לחזור אליכם</legend>
+          <label>שם מלא <em class="req-tag">חובה</em><input name="name" required autocomplete="name"></label>
+          <label>טלפון <em class="req-tag">חובה</em><input name="phone" required type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label data-p="org public small agency">ארגון <i class="opt">לא חובה</i><input name="org" autocomplete="organization"></label>
+          <label>מייל <i class="opt">לא חובה, לאישור במייל</i><input name="email" type="email" autocomplete="email"></label>
+          <label data-p="me">עיר <i class="opt">לא חובה</i><input name="city" placeholder="למשל באר שבע"></label>
+          <label data-p="me">איש קשר במתנ״ס או בספרייה <i class="opt">לא חובה</i><input name="contact"></label>
+        </fieldset>
+        <details class="more full" id="more" data-p="org public small agency">
+          <summary><b>רוצים לחסוך שיחה? עוד כמה פרטים</b><span>הכול רשות: תאריך, מספר משתתפים, פורמט ותקציב</span></summary>
+          <div class="moregrid">
+            <label data-p="org public small agency">תפקיד<input name="role" autocomplete="organization-title"></label>
+            <label data-p="org public small agency">תאריך משוער<input name="date" type="date"></label>
+            <label data-p="org public small agency">כמה משתתפים?<select name="size"><option value="">בחירה</option><option>עד 30</option><option>30–50</option><option>50–250</option><option>יותר מ-250</option></select></label>
+            <label data-p="org public small agency">עיר / מקום<input name="place"></label>
+            <div class="full" data-p="org small agency"><label style="margin-bottom:6px">מה מעניין אתכם? <span class="hint">אפשר לסמן כמה</span></label><div class="seg"><label><input type="checkbox" name="fmt" value="הרצאה"> הרצאה</label><label><input type="checkbox" name="fmt" value="סדנה"> סדנה</label><label><input type="checkbox" name="fmt" value="הרצאה מוקלטת"> מוקלטת</label><label><input type="checkbox" name="fmt" value="סדרה שנתית"> סדרה</label><span class="sep"></span><label><input type="checkbox" name="mode" value="פרונטלי"> פרונטלי</label><label><input type="checkbox" name="mode" value="אונליין"> אונליין</label><span class="sep"></span><label><input type="checkbox" name="lang" value="עברית"> עברית</label><label><input type="checkbox" name="lang" value="אנגלית"> אנגלית</label></div></div>
+            <label data-p="org public small agency">מה האירוע או המטרה?<input name="goal"></label>
+            <label data-p="org public small">כבר יש תקציב לאירוע?<select name="budget"><option value="">בחירה</option><option>כן</option><option>בתהליך</option><option>עוד לא יודעים</option></select></label>
+          </div>
+        </details>
+        <label class="full">משהו שחשוב שנדע? <i class="opt">לא חובה</i><textarea name="msg" rows="2"></textarea></label>
         <div class="send">
           <button class="btn ink" type="submit" data-via="send">שליחת הפנייה</button>
           <button class="btn" type="submit" data-via="wa" style="color:var(--aub)">או בוואטסאפ לניצן</button>
@@ -663,6 +731,20 @@ footer a{color:var(--onDark2)}
   </div>
 </section>
 
+<button class="wafab" type="button" id="wafab" hidden aria-label="לשאלה מהירה בוואטסאפ"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></button>
+<div class="washeet" id="washeet" hidden role="dialog" aria-modal="true" aria-labelledby="waT">
+  <form class="in" id="waForm" novalidate>
+    <button type="button" class="x" id="waX" aria-label="סגירה">✕</button>
+    <h3 id="waT">שאלה מהירה לניצן בוואטסאפ</h3>
+    <p>נפתח לכם הודעה מוכנה. ניצן עונה בדרך כלל באותו יום עבודה.</p>
+    <label>שם <em class="req-tag">חובה</em><input name="name" required autocomplete="name"></label>
+    <label>טלפון <em class="req-tag">חובה</em><input name="phone" required type="tel" inputmode="tel" autocomplete="tel"></label>
+    <label>ארגון <i class="opt">לא חובה</i><input name="org" autocomplete="organization"></label>
+    <label>מה תרצו לשאול? <i class="opt">לא חובה</i><textarea name="msg" rows="2"></textarea></label>
+    <button class="btn ink" type="submit">פתיחת וואטסאפ</button>
+    <p class="note" id="waNote"></p>
+  </form>
+</div>
 <footer class="dark"><div class="wrap">
   <span>יהודית כץ · פסיכולוגיה פרקטית מבוססת מחקר</span>
   <span><a href="https://www.judithkatz.me/">judithkatz.me</a> · <a href="https://podcast.judithkatz.me/">הפודקאסט</a> · <a href="https://book.judithkatz.me/">הספר</a> · <a href="mailto:office@judithkatz.me">office@judithkatz.me</a> · 050-5260526</span>
@@ -855,7 +937,7 @@ $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספ�
  $('shots').innerHTML=SHOTS.map(([f,c])=>'<a href="media/'+f+'.jpg" download><img src="media/'+f+(f.startsWith('kit/')?'_t':'')+'.jpg" alt="'+esc(c)+'" loading="lazy"><span>'+esc(c)+'</span></a>').join('');
 })();
 /* gifts, reels, newsletter */
-$('seriesBtn').addEventListener('click',()=>{setPath('org');const c=document.querySelector('#form input[value="סדרה שנתית"]');if(c)c.checked=true;const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes('סדרה'))m.value=(m.value?m.value+'\n':'')+'מעוניינים בסדרה שנתית. האתגר המרכזי שלנו: ';gc('סדרה שנתית');$('request').scrollIntoView({behavior:'smooth'})});
+$('seriesBtn').addEventListener('click',()=>{setPath('org');$('more').open=true;const c=document.querySelector('#form input[value="סדרה שנתית"]');if(c)c.checked=true;const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes('סדרה'))m.value=(m.value?m.value+'\n':'')+'מעוניינים בסדרה שנתית. האתגר המרכזי שלנו: ';gc('סדרה שנתית');$('request').scrollIntoView({behavior:'smooth'})});
 $('jointBtn').addEventListener('click',()=>{setPath('small');const m=document.querySelector('#form [name=msg]');const t='מעוניינים בהרצאת האונליין המשותפת לארגונים. כמה משתתפים בערך: ';if(m&&!m.value.includes('המשותפת'))m.value=(m.value?m.value+'\n':'')+t;gc('הרצאה משותפת');$('request').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{setPath('org');const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes(b.dataset.gift))m.value=(m.value?m.value+'\n':'')+'מתנה לעובדים: '+b.dataset.gift+'. כמות משוערת: ';gc('מתנה: '+b.dataset.gift);$('request').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.querySelector('#form [name=name]').focus({preventScroll:true}),600)}));
 const REELS=[['tv','מה זה בכלל אומץ?','שיעור פרטי, חדשות 12'],['ted','The Courage to Create Your Life','TEDx, באנגלית'],['stage2','צעד קטן בתוך מעגל ההשפעה','על הבמה, כנס UXI'],['vaada','כן לחיים, למרות הכל','ועידת ישראל היום'],['zappa','לא רציונלי','זאפה תל אביב']];
@@ -915,6 +997,28 @@ $('form').addEventListener('submit',e=>{
   if(via==='wa'){window.open('https://wa.me/972505260526?text='+encodeURIComponent(lines),'_blank','noopener');$('formNote').textContent='נפתחה הודעה מוכנה בוואטסאפ. רק ללחוץ שליחה.';}
   else{$('formNote').textContent='הפנייה נשלחה. ניצן תחזור אליכם תוך יום עבודה'+(em?', ובינתיים שלחנו לכם אישור למייל.':'.');e.target.querySelector('[data-via=send]').disabled=true;}
 });
+
+/* mobile menu */
+$('mnav').addEventListener('click',()=>{const o=!$('top').classList.contains('open');$('top').classList.toggle('open',o);$('mnav').setAttribute('aria-expanded',o);$('mnav').textContent=o?'סגירה':'תפריט'});
+document.querySelectorAll('#topnav a').forEach(a=>a.addEventListener('click',()=>{$('top').classList.remove('open');$('mnav').setAttribute('aria-expanded',false);$('mnav').textContent='תפריט'}));
+/* whatsapp quick */
+const waShow=()=>{const c=document.getElementById('jkc');const ch=c?c.getBoundingClientRect().height:0;$('wafab').style.bottom=(ch?ch+28:16)+'px';const r=$('request').getBoundingClientRect();$('wafab').hidden=scrollY<500||(r.top<innerHeight&&r.bottom>0)};addEventListener('scroll',waShow,{passive:true});waShow();setInterval(waShow,1500);
+const waOpen=o=>{$('washeet').hidden=!o;document.body.style.overflow=o?'hidden':'';if(o){$('waForm').querySelector('[name=name]').focus();gc('וואטסאפ צף: פתיחה')}else $('wafab').focus()};
+$('wafab').addEventListener('click',()=>waOpen(true));$('waX').addEventListener('click',()=>waOpen(false));
+$('washeet').addEventListener('click',e=>{if(e.target===$('washeet'))waOpen(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('washeet').hidden)waOpen(false)});
+$('waForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  if(!f.get('name')||!f.get('phone')){$('waNote').textContent='צריך רק שם וטלפון כדי שניצן תוכל לחזור אליכם.';e.target.querySelector(f.get('name')?'[name=phone]':'[name=name]').focus();return}
+  const msg=(f.get('msg')||'').trim();
+  const t=['היי ניצן, אני פונה מאתר ההרצאות:','','שם: '+f.get('name'),'טלפון: '+f.get('phone'),f.get('org')?'ארגון: '+f.get('org'):'',msg?'\n'+msg:''].filter(Boolean).join('\n');
+  fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({path:'org',name:f.get('name'),phone:f.get('phone'),org:f.get('org')||'',msg:'[וואטסאפ מהטלפון] '+msg,website:''})}).catch(()=>{});
+  gc('וואטסאפ צף: שליחה');try{window.jkTrack&&jkTrack('Lead',{content_name:'wa-fab'})}catch(_){}
+  window.open('https://wa.me/972505260526?text='+encodeURIComponent(t),'_blank','noopener');
+  $('waNote').textContent='נפתחה הודעה מוכנה בוואטסאפ. רק ללחוץ שליחה.';});
+
+/* case stories (filled when approved) */
+const CASES=[];
+if(CASES.length){$('cases').hidden=false;$('cases').innerHTML='<h2>מה קרה אחרי ההרצאה</h2><p class="lede">שלושה ארגונים, שלושה אתגרים שונים.</p><div class="cgrid">'+CASES.map(c=>'<article class="case"><span class="org">'+c.org+'</span><h3>'+c.h+'</h3><dl><dt>האתגר</dt><dd>'+c.a+'</dd><dt>מה עשינו</dt><dd>'+c.b+'</dd><dt>מה קרה אחר כך</dt><dd>'+c.c+'</dd></dl><blockquote><p>'+c.q+'</p><cite>'+c.w+'</cite></blockquote></article>').join('')+'</div>'}
 sync();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}};</script>
