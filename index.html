@@ -135,7 +135,8 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .hcta{padding:9px 18px;font-size:15px}
 @media (max-width:760px){.hcta{padding:8px 14px;font-size:14px}}
 .hero{min-height:100vh}
-.hero::after{background:linear-gradient(to top,rgba(34,9,43,.95) 6%,rgba(34,9,43,.35) 45%,rgba(34,9,43,.05) 100%)}
+.hero::after{background:linear-gradient(to top,rgba(34,9,43,.95) 4%,rgba(34,9,43,0) 50%),linear-gradient(to left,rgba(34,9,43,.93) 0%,rgba(34,9,43,.78) 50%,rgba(34,9,43,.2) 100%)}
+@media (max-width:760px){.hero::after{background:linear-gradient(to top,rgba(34,9,43,.97) 30%,rgba(34,9,43,.55) 70%,rgba(34,9,43,.3) 100%)}}
 .numsec{padding:56px 0 52px}
 .numsec .nums{border-top:0}
 .nums div:first-child{border-inline-start:0}
@@ -248,7 +249,7 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--lineD)}
 .nums div{padding:34px 22px 6px;border-inline-start:1px solid var(--lineD)}
 .nums div:first-child{border-inline-start:0}
-.nums b{display:block;font-family:var(--h);font-weight:900;font-size:clamp(40px,5.4vw,66px);color:var(--peach);line-height:1}
+.nums b{direction:ltr;unicode-bidi:isolate;display:block;font-family:var(--h);font-weight:900;font-size:clamp(40px,5.4vw,66px);color:var(--peach);line-height:1}
 .nums span{display:block;margin-top:10px;color:var(--onDark2);font-size:16px;line-height:1.45}
 @media (max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(3){border-inline-start:0}}
 
