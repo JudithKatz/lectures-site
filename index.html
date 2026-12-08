@@ -457,8 +457,7 @@ footer a{color:var(--onDark2)}
 /* case stories */
 .cases{margin-top:70px}
 .cases>h2{margin-bottom:8px}
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-@media (max-width:900px){.cgrid{grid-template-columns:1fr}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin-top:28px}
 .case{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:14px}
 .case .org{font-family:var(--h);font-weight:800;font-size:15px;color:var(--ink2)}
 .case h3{margin:0;font-family:var(--h);font-weight:800;font-size:22px;line-height:1.3;color:var(--aub)}
@@ -1023,8 +1022,13 @@ $('waForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormDat
   $('waNote').textContent='נפתחה הודעה מוכנה בוואטסאפ. רק ללחוץ שליחה.';});
 
 /* case stories (filled when approved) */
-const CASES=[];
-if(CASES.length){$('cases').hidden=false;$('cases').innerHTML='<h2>מה קרה אחרי ההרצאה</h2><p class="lede">שלושה ארגונים, שלושה אתגרים שונים.</p><div class="cgrid">'+CASES.map(c=>'<article class="case"><span class="org">'+c.org+'</span><h3>'+c.h+'</h3><dl><dt>האתגר</dt><dd>'+c.a+'</dd><dt>מה עשינו</dt><dd>'+c.b+'</dd><dt>מה קרה אחר כך</dt><dd>'+c.c+'</dd></dl><blockquote><p>'+c.q+'</p><cite>'+c.w+'</cite></blockquote></article>').join('')+'</div>'}
+const CASES=[
+{org:'אדמה מכתשים',h:'מושגים מההרצאה שנכנסו לשפה של המנהלים',a:'שיחה על ערך ומשמעות במקום העבודה, שתהיה גם מעשית ולא רק תיאורטית.',b:'הרצאה על משמעות בעבודה, ששילבה מחקר ותיאוריה עם כלים פרקטיים.',c:'כבר אחרי ההרצאה, מנהלים ומנהלות התחילו להשתמש במושגים של יהודית בעבודה היומיומית.',q:'״כבר לאחר ההרצאה, שמעתי מנהלים ומנהלות משתמשים בטרמינולוגיה שבה יהודית השתמשה.״',w:'אלה, אדמה מכתשים'},
+{org:'אוניברסיטת תל אביב',h:'חוסן שעובר הלאה למאות עובדים',a:'להביא כלים לחוסן אישי לארגון גדול של מאות עובדים, ולא רק לאלה שבאולם.',b:'יהודית הכשירה כ-25 עובדים כ״מאסטרים״ לחוסן אישי. הם למדו את הכלים, ובעיקר חוו אותם בעצמם.',c:'המאסטרים מעבירים את הכלים לחבריהם לעבודה, בעשרות הדרכות שונות ברחבי הארגון.',q:'״מדובר בפרויקט מיוחד בארגון גדול של מאות עובדים, כשיהודית מוכנה לשתף את הידע שלה בנדיבות רבה.״',w:'קרול ברהמי, רכזת ייעוץ ארגוני, הדרכה ורווחה, אוניברסיטת תל אביב'},
+{org:'Dropbox',ok:false,h:'הרצאה שנתפרה לשבוע ההאקתון',a:'במסגרת HackWeek, הצוות רצה לקבל החלטות מהירות וטובות, בדגש על בניית מוצרים חדשים.',b:'יהודית התאימה את ההרצאה על קבלת החלטות בדיוק למה שהצוות ביקש, עם שיתוף של הקהל לאורך הדרך.',c:'הצוות יצא עם כלים וחומר למחשבה לעבודה על המוצרים, והתגובות היו חיוביות מאוד.',q:'״יהודית התאימה את ההרצאה בדיוק למה שביקשנו, קיבלנו כלים וחומר למחשבה.״',w:'אראל שרף, Dropbox'}];
+
+const CS=CASES.filter(c=>c.ok!==false);
+if(CS.length){$('cases').hidden=false;$('cases').innerHTML='<h2>מה קרה אחרי ההרצאה</h2><p class="lede">ארגונים שונים, אתגרים שונים, ומה השתנה אחרי ההרצאה.</p><div class="cgrid">'+CS.map(c=>'<article class="case"><span class="org">'+c.org+'</span><h3>'+c.h+'</h3><dl><dt>האתגר</dt><dd>'+c.a+'</dd><dt>מה עשינו</dt><dd>'+c.b+'</dd><dt>מה קרה אחר כך</dt><dd>'+c.c+'</dd></dl><blockquote><p>'+c.q+'</p><cite>'+c.w+'</cite></blockquote></article>').join('')+'</div>'}
 sync();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}};</script>
