@@ -198,6 +198,7 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .ntabs button[aria-selected=true]{background:var(--aub);color:#fff;border-color:var(--aub)}
 .ntabs b{display:block;font-family:var(--h);font-size:19px}.ntabs span{font-size:15px;opacity:.85}
 .ntabs button:focus-visible{outline:3px solid var(--peach)}
+.nbox [hidden]{display:none!important}
 .nbox form{display:grid;grid-template-columns:1fr;gap:12px;max-width:440px}.nbox form button{justify-self:start}.nbox label{display:grid;gap:6px;font-family:var(--h);font-weight:700;font-size:14px}
 .nbox input{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper)}
 #nPub iframe{width:100%;height:420px;border:0;border-radius:14px;background:#fff}
@@ -454,19 +455,6 @@ footer a{color:var(--onDark2)}
 .washeet .btn{justify-self:stretch;text-align:center;background:#1E9E50;border-color:#1E9E50;color:#fff}
 @media (prefers-reduced-motion:reduce){.washeet .in{animation:none}}
 
-/* case stories */
-.cases{margin-top:70px}
-.cases>h2{margin-bottom:8px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin-top:28px}
-.case{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:14px}
-.case .org{font-family:var(--h);font-weight:800;font-size:15px;color:var(--ink2)}
-.case h3{margin:0;font-family:var(--h);font-weight:800;font-size:22px;line-height:1.3;color:var(--aub)}
-.case dl{margin:0;display:grid;gap:10px}
-.case dt{font-family:var(--h);font-weight:800;font-size:14px;color:var(--aub)}
-.case dd{margin:0;font-size:16px;line-height:1.55}
-.case blockquote{margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:16px}
-.case blockquote p{margin:0 0 6px}
-.case cite{font-style:normal;font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -537,13 +525,14 @@ footer a{color:var(--onDark2)}
       <div class="quotes" style="margin-top:30px">
         <blockquote class="q"><p>״המשוב היה חיובי באופן גורף. הטון היה מדויק, המסרים עברו, ואנשים רבים בצוות סיפרו שקיבלו מהמפגש הרבה.״</p><cite>Stephen Cunningham, EMEA GBO Finance, Google</cite></blockquote>
         <blockquote class="q"><p>״המדד הכי טוב היה שמספר המשתתפים בזום דווקא עלה במהלך המפגש.״</p><cite>ליאת עדי בר, ראש תחום רווחה, הדרכה ופיתוח עובדים, הטכניון</cite></blockquote>
+        <blockquote class="q"><p>״כבר לאחר ההרצאה, שמעתי מנהלים ומנהלות משתמשים בטרמינולוגיה שבה יהודית השתמשה.״</p><cite>אלה, אדמה מכתשים</cite></blockquote>
+        <blockquote class="q"><p>״הרצאה מלאת ערך ומדויקת עבורנו, בדיוק בזמן: רגע לפני סיכומי השנה, תוכניות העבודה וההערכות השנתיות. קיבלנו כלים ישימים ומשמעותיים.״</p><cite>יערה, בנק הפועלים</cite></blockquote>
       </div>
     </div>
   </div>
   <div class="wrap">
     <div class="wall" aria-label="רגעים מהרצאות"><div class="row" id="wall"></div></div>
   </div>
-  <div class="wrap cases" id="cases" hidden></div>
 </section>
 
 <section class="sec dark" aria-label="סרטונים">
@@ -728,8 +717,7 @@ footer a{color:var(--onDark2)}
       </div>
     </div>
     <div class="nbox">
-      <form id="nOrg"><label>שם<input name="name" required autocomplete="name"></label><label>מייל<input name="email" type="email" required autocomplete="email"></label><label>ארגון ותפקיד<input name="org"></label><button class="btn ink" type="submit">להצטרפות</button><p class="note" id="nNote"></p></form>
-      <div id="nPub" hidden></div>
+      <form id="nOrg"><label>שם<input name="name" required autocomplete="name"></label><label>מייל<input name="email" type="email" required autocomplete="email"></label><label id="nOrgF">ארגון ותפקיד <i class="opt">לא חובה</i><input name="org" autocomplete="organization"></label><button class="btn ink" type="submit" id="nBtn">להצטרפות לניוזלטר לארגונים</button><p class="note" id="nNote" aria-live="polite"></p></form>
     </div>
   </div>
 </section>
@@ -950,11 +938,13 @@ $('reels').innerHTML=REELS.map(([f,t,s])=>'<button type="button" class="reel" da
 $('reels').addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r)return;const v=r.querySelector('video');
  document.querySelectorAll('.reel').forEach(o=>{if(o!==r){o.querySelector('video').pause();o.classList.remove('on')}});
  if(v.paused){v.muted=false;v.play();r.classList.add('on');gc('ריל: '+r.dataset.reel)}else{v.pause();r.classList.remove('on')}});
-document.querySelectorAll('.ntabs [data-n]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ntabs [data-n]').forEach(o=>o.setAttribute('aria-selected',o===b));const pub=b.dataset.n==='pub';$('nOrg').hidden=pub;$('nPub').hidden=!pub;
- if(pub&&!$('nPub').innerHTML)$('nPub').innerHTML='<iframe src="https://embed.vp4.me/LandingPage,5dd94ef9-7756-4e2d-85b4-e893b5278e92,595400.aspx" title="הרשמה לניוזלטר" loading="lazy" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation-by-user-activation"></iframe>'}));
-$('nOrg').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
- fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({path:'news',name:f.get('name'),email:f.get('email'),org:f.get('org')||''})}).catch(()=>{});
- $('nNote').textContent='נרשמתם. נתראה במייל.';e.target.querySelector('button').disabled=true;gc('ניוזלטר ארגונים');try{window.jkTrack&&jkTrack('CompleteRegistration',{content_name:'news-org'})}catch(_){}});
+let NL='org';
+document.querySelectorAll('.ntabs [data-n]').forEach(b=>b.addEventListener('click',()=>{NL=b.dataset.n;document.querySelectorAll('.ntabs [data-n]').forEach(o=>o.setAttribute('aria-selected',o===b));
+ $('nOrgF').hidden=NL==='pub';$('nBtn').textContent=NL==='pub'?'להצטרפות לניוזלטר':'להצטרפות לניוזלטר לארגונים';$('nBtn').disabled=false;$('nNote').textContent=''}));
+$('nOrg').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const em=(f.get('email')||'').trim();
+ if(!f.get('name')||!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){$('nNote').textContent='צריך שם וכתובת מייל תקינה.';return}
+ fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({path:NL==='pub'?'newspub':'news',name:f.get('name'),email:em,org:NL==='pub'?'':(f.get('org')||'')})}).catch(()=>{});
+ $('nNote').textContent='נרשמתם. נתראה במייל.';$('nBtn').disabled=true;gc(NL==='pub'?'ניוזלטר קהל רחב':'ניוזלטר ארגונים');try{window.jkTrack&&jkTrack('CompleteRegistration',{content_name:NL==='pub'?'news-pub':'news-org'})}catch(_){}});
 /* paths */
 const PATHS={
  org:{lead:'פנייה להרצאה לארגון',note:''},
@@ -1021,14 +1011,6 @@ $('waForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormDat
   window.open('https://wa.me/972505260526?text='+encodeURIComponent(t),'_blank','noopener');
   $('waNote').textContent='נפתחה הודעה מוכנה בוואטסאפ. רק ללחוץ שליחה.';});
 
-/* case stories (filled when approved) */
-const CASES=[
-{org:'אדמה מכתשים',h:'מושגים מההרצאה שנכנסו לשפה של המנהלים',a:'שיחה על ערך ומשמעות במקום העבודה, שתהיה גם מעשית ולא רק תיאורטית.',b:'הרצאה על משמעות בעבודה, ששילבה מחקר ותיאוריה עם כלים פרקטיים.',c:'כבר אחרי ההרצאה, מנהלים ומנהלות התחילו להשתמש במושגים של יהודית בעבודה היומיומית.',q:'״כבר לאחר ההרצאה, שמעתי מנהלים ומנהלות משתמשים בטרמינולוגיה שבה יהודית השתמשה.״',w:'אלה, אדמה מכתשים'},
-{org:'אוניברסיטת תל אביב',h:'חוסן שעובר הלאה למאות עובדים',a:'להביא כלים לחוסן אישי לארגון גדול של מאות עובדים, ולא רק לאלה שבאולם.',b:'יהודית הכשירה כ-25 עובדים כ״מאסטרים״ לחוסן אישי. הם למדו את הכלים, ובעיקר חוו אותם בעצמם.',c:'המאסטרים מעבירים את הכלים לחבריהם לעבודה, בעשרות הדרכות שונות ברחבי הארגון.',q:'״מדובר בפרויקט מיוחד בארגון גדול של מאות עובדים, כשיהודית מוכנה לשתף את הידע שלה בנדיבות רבה.״',w:'קרול ברהמי, רכזת ייעוץ ארגוני, הדרכה ורווחה, אוניברסיטת תל אביב'},
-{org:'Dropbox',ok:false,h:'הרצאה שנתפרה לשבוע ההאקתון',a:'במסגרת HackWeek, הצוות רצה לקבל החלטות מהירות וטובות, בדגש על בניית מוצרים חדשים.',b:'יהודית התאימה את ההרצאה על קבלת החלטות בדיוק למה שהצוות ביקש, עם שיתוף של הקהל לאורך הדרך.',c:'הצוות יצא עם כלים וחומר למחשבה לעבודה על המוצרים, והתגובות היו חיוביות מאוד.',q:'״יהודית התאימה את ההרצאה בדיוק למה שביקשנו, קיבלנו כלים וחומר למחשבה.״',w:'אראל שרף, Dropbox'}];
-
-const CS=CASES.filter(c=>c.ok!==false);
-if(CS.length){$('cases').hidden=false;$('cases').innerHTML='<h2>מה קרה אחרי ההרצאה</h2><p class="lede">ארגונים שונים, אתגרים שונים, ומה השתנה אחרי ההרצאה.</p><div class="cgrid">'+CS.map(c=>'<article class="case"><span class="org">'+c.org+'</span><h3>'+c.h+'</h3><dl><dt>האתגר</dt><dd>'+c.a+'</dd><dt>מה עשינו</dt><dd>'+c.b+'</dd><dt>מה קרה אחר כך</dt><dd>'+c.c+'</dd></dl><blockquote><p>'+c.q+'</p><cite>'+c.w+'</cite></blockquote></article>').join('')+'</div>'}
 sync();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}};</script>
