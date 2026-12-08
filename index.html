@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><link rel="canonical" href="https://lectures.judithkatz.me/">
+<link rel="canonical" href="https://lectures.judithkatz.me/">
 <title>הרצאות וסדנאות לארגונים · יהודית כץ</title>
 <meta name="description" content="הרצאות, סדנאות ותהליכים לארגונים: מחקר, סיפורים וכלים מעשיים על החלטות, שינוי, חוזקות, אושר ושיחות. יותר מ-1,000 הרצאות בארץ ובעולם.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -493,7 +493,7 @@ footer a{color:var(--onDark2)}
 </section>
 
 <section class="about" id="about">
-  <div class="aboutimg"><img src="media/kit/k0.jpg" alt="יהודית כץ מרצה על במה" loading="lazy"></div>
+  <div class="aboutimg"><img src="media/kit/k5.jpg" alt="יהודית כץ בשיחה על במה" loading="lazy"></div>
   <div class="abouttx">
     <h2>מי זאת יהודית כץ</h2>
     <p>כבר יותר מעשור אני לוקחת מחקרים מעולמות הפסיכולוגיה ומדעי המוח, והופכת אותם לסיפורים, כלים ותרגילים שאפשר להשתמש בהם בעבודה ובחיים. בהרצאות אני עוזרת לאנשים לקבל החלטות, להסתגל לשינוי, לעבוד טוב יותר בלי להישחק, ולמצוא יותר משמעות בקריירה שלהם.</p>
@@ -857,7 +857,7 @@ $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספ�
 $('seriesBtn').addEventListener('click',()=>{setPath('org');const c=document.querySelector('#form input[value="סדרה שנתית"]');if(c)c.checked=true;const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes('סדרה'))m.value=(m.value?m.value+'\n':'')+'מעוניינים בסדרה שנתית. האתגר המרכזי שלנו: ';gc('סדרה שנתית');$('request').scrollIntoView({behavior:'smooth'})});
 $('jointBtn').addEventListener('click',()=>{setPath('small');const m=document.querySelector('#form [name=msg]');const t='מעוניינים בהרצאת האונליין המשותפת לארגונים. כמה משתתפים בערך: ';if(m&&!m.value.includes('המשותפת'))m.value=(m.value?m.value+'\n':'')+t;gc('הרצאה משותפת');$('request').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{setPath('org');const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes(b.dataset.gift))m.value=(m.value?m.value+'\n':'')+'מתנה לעובדים: '+b.dataset.gift+'. כמות משוערת: ';gc('מתנה: '+b.dataset.gift);$('request').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.querySelector('#form [name=name]').focus({preventScroll:true}),600)}));
-const REELS=[['tv','מה זה בכלל אומץ?','שיעור פרטי, חדשות 12'],['ted','The Courage to Create Your Life','TEDx, באנגלית'],['stage2','צעד קטן בתוך מעגל ההשפעה','על הבמה, כנס UXI'],['google','Being relentlessly resourceful','Google לונדון, באנגלית'],['vaada','כן לחיים, למרות הכל','ועידת ישראל היום'],['zappa','לא רציונלי','זאפה תל אביב']];
+const REELS=[['tv','מה זה בכלל אומץ?','שיעור פרטי, חדשות 12'],['ted','The Courage to Create Your Life','TEDx, באנגלית'],['stage2','צעד קטן בתוך מעגל ההשפעה','על הבמה, כנס UXI'],['vaada','כן לחיים, למרות הכל','ועידת ישראל היום'],['zappa','לא רציונלי','זאפה תל אביב']];
 $('reels').innerHTML=REELS.map(([f,t,s])=>'<button type="button" class="reel" data-reel="'+f+'" aria-label="הפעלה: '+esc(t)+'"><video src="media/reels/'+f+'.mp4" poster="media/reels/'+f+'.jpg" playsinline preload="none"></video><span class="pl" aria-hidden="true">▶</span><span class="cap">'+esc(t)+'<small>'+esc(s)+'</small></span></button>').join('');
 $('reels').addEventListener('click',e=>{const r=e.target.closest('.reel');if(!r)return;const v=r.querySelector('video');
  document.querySelectorAll('.reel').forEach(o=>{if(o!==r){o.querySelector('video').pause();o.classList.remove('on')}});
