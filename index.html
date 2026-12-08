@@ -190,7 +190,11 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .reel .cap small{display:block;font-weight:500;font-size:13px;opacity:.8}
 .reel .pl{position:absolute;top:12px;inset-inline-start:12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--aub);display:grid;place-items:center;font-size:16px}
 .reel.on .pl{opacity:0}
-.morev{margin-top:46px;font-size:22px;color:#fff}
+.morebtn{all:unset;cursor:pointer;margin-top:40px;display:inline-flex;gap:10px;align-items:center;font-family:var(--h);font-weight:800;font-size:18px;color:var(--cream2);border:1.5px solid rgba(255,244,223,.45);border-radius:999px;padding:12px 22px}
+.morebtn::after{content:"+";font-size:22px;line-height:1;color:var(--peach)}.morebtn[aria-expanded=true]::after{content:"−"}
+.morebtn span{color:var(--onDark2);font-weight:500}
+.morebtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.vids[hidden]{display:none}
 .newsw{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media (max-width:860px){.newsw{grid-template-columns:1fr}}
 .ntabs{display:grid;gap:10px;margin-top:22px}
@@ -333,7 +337,8 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .formats b{font-family:var(--h);font-weight:800;font-size:21px;display:block}
 .formats span{color:var(--ink2);font-size:16px}
 @media (max-width:760px){.formats{grid-template-columns:1fr}.formats div{padding-inline-start:0!important;border-inline-start:0!important}}
-.bookcalc{margin-top:40px;display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.bkwrap{margin-top:28px}.bkwrap>summary{cursor:pointer;list-style:none;font-family:var(--h);font-weight:800;font-size:17px;color:var(--aub);padding:14px 18px;border:1.5px dashed var(--line);border-radius:14px;display:flex;justify-content:space-between}.bkwrap>summary::-webkit-details-marker{display:none}.bkwrap>summary::after{content:"+"}.bkwrap[open]>summary::after{content:"−"}.bkwrap>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bookcalc{margin-top:14px;display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
 .bookcalc img{width:150px;border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.25)}
 .bookcalc h3{font-size:26px;font-weight:900}
 .bookcalc label{display:block;margin-top:14px;font-family:var(--h);font-weight:700;font-size:15px}
@@ -462,7 +467,7 @@ footer a{color:var(--onDark2)}
 <header class="top" id="top"><div class="wrap">
   <a class="brand" href="https://www.judithkatz.me/">יהודית כץ</a>
   <nav aria-label="ניווט בעמוד" id="topnav">
-    <a href="#finder">מה מתאים לכם</a><a href="#catalog">ההרצאות</a><a href="#formats">איך עובדים יחד</a><a href="#about">מי זאת יהודית</a><a href="#public">הרצאות פתוחות</a><a href="#faq">שאלות</a><a href="#kit">למארגנים</a>
+    <a href="#finder">מה מתאים לכם</a><a href="#catalog">ההרצאות</a><a href="#formats">איך עובדים יחד</a><a href="#about">מי זאת יהודית</a><a href="#public">הרצאות פתוחות</a><a href="#faq">שאלות</a><a href="kit/">למארגנים</a>
   </nav>
   <a class="btn solid hcta" href="#request">להזמנת הרצאה</a>
   <button class="mnav" type="button" id="mnav" aria-expanded="false" aria-controls="topnav">תפריט</button>
@@ -540,8 +545,8 @@ footer a{color:var(--onDark2)}
     <h2>רוצים להתרשם לפני?</h2>
     <p class="lede">חצי דקה מהבמה, מהטלוויזיה ומהכלים. לחיצה מפעילה עם סאונד.</p>
     <div class="reels" id="reels"></div>
-    <h3 class="morev">הרצאות מלאות וקטעים ארוכים</h3>
-    <div class="vids" id="vids"></div>
+    <button type="button" class="morebtn" id="vidsBtn" aria-expanded="false" aria-controls="vids">הרצאות מלאות וקטעים ארוכים <span id="vidsN"></span></button>
+    <div class="vids" id="vids" hidden></div>
   </div>
 </section>
 
@@ -564,11 +569,11 @@ footer a{color:var(--onDark2)}
     <h2 id="gifts" class="h2b">מתנה לעובדים</h2>
     <p class="lede">לחג, ליום הולדת, ללידה או לסיום פרויקט. מתנה שממשיכה לעבוד גם אחרי שפותחים אותה.</p>
     <div class="gifts">
-      <div class="gift"><h3>הספר ״חושבים טוב״</h3><p>רב-המכר, לכל עובד או לצוות שלם. 45 ₪ + מע״מ לעותק, ובהזמנות גדולות המחיר יורד.</p><a class="btn ink" href="#bookcalc">כמה עותקים?</a></div>
+      <div class="gift"><h3>הספר ״חושבים טוב״</h3><p>רב-המכר, לכל עובד או לצוות שלם. 45 ₪ + מע״מ לעותק, ובהזמנות גדולות המחיר יורד.</p><a class="btn ink" href="#bookcalc" id="bkopen">כמה עותקים?</a></div>
       <div class="gift"><h3>כרטיסים להרצאה פתוחה</h3><p>לפנק את הצוות בערב הרצאה של יהודית, באחת ההרצאות הפתוחות הקרובות.</p><button class="btn ink" type="button" data-gift="כרטיסים להרצאה פתוחה כמתנה לעובדים">לבקשת הצעה</button></div>
       <div class="gift"><h3>הרצאה מוקלטת</h3><p>גישה לצפייה בהרצאה מלאה של יהודית, לכל העובדים, למשך חודש. מתאים גם לצוותים מפוזרים.</p><button class="btn ink" type="button" data-gift="הרצאה מוקלטת לעובדים">לבקשת הצעה</button></div>
     </div>
-    <div class="bookcalc" id="bookcalc">
+    <details class="bkwrap" id="bookcalc"><summary>ספר לכל משתתף? מחשבון עותקים</summary><div class="bookcalc">
       <img src="https://static.wixstatic.com/media/102468_732bd56a00eb486e94da2631adee551a~mv2.jpg/v1/fill/w_300,h_450,al_c,q_85/book.jpg" alt="כריכת הספר חושבים טוב" loading="lazy">
       <div>
         <h3>ספר לכל משתתף</h3>
@@ -578,7 +583,7 @@ footer a{color:var(--onDark2)}
         <div class="tot" id="bkt"></div>
         <button class="btn ink" type="button" id="bkadd" style="margin-top:14px">להוסיף ספרים לבקשה</button>
       </div>
-    </div>
+    </div></details>
   </div>
 </section>
 
@@ -686,25 +691,7 @@ footer a{color:var(--onDark2)}
 </section>
 
 
-<section class="sec dark" id="kit">
-  <div class="wrap">
-    <h2>למארגנים</h2>
-    <p class="lede">כל מה שצריך לפני האירוע, בלי לחכות למייל.</p>
-    <div class="acc">
-      <details><summary>הצגה קצרה, להקראה לפני ההרצאה</summary><div><p id="bioShort">יהודית כץ היא מרצה, סופרת ויוצרת הפודקאסט ״חושבים טוב״, שזכה בתחרות ״פודקאסט השנה״ של גיקטיים חמש שנים ברציפות וצבר יותר מ־20 מיליון האזנות וצפיות. היא למדה פסיכוביולוגיה ומדעי המוח באוניברסיטה העברית, כתבה את רב-המכר ״חושבים טוב״, והרצתה יותר מאלף הרצאות בארגונים בארץ ובעולם. בבקשה קבלו את יהודית כץ.</p><button class="copy" data-copy="bioShort">העתקת הטקסט</button></div></details>
-      <details><summary>ביוגרפיה מלאה, להזמנה ולתוכנייה</summary><div><p id="bioLong">יהודית כץ לוקחת כבר יותר מעשור מחקרים מעולמות הפסיכולוגיה ומדעי המוח, והופכת אותם לסיפורים, כלים ותרגילים שאפשר להשתמש בהם בעבודה ובחיים. היא בעלת תואר ראשון בפסיכוביולוגיה ומדעי המוח מהאוניברסיטה העברית, למדה Coaching Psychology באוניברסיטת תל אביב ו-CBT וסכמה-תרפיה באוניברסיטת חיפה, ושימשה המנהלת המקצועית של מסלול הפסיכולוגיה החיובית בלהב פיתוח מנהלים. היא כתבה טורים ב״הארץ״ וב״ידיעות אחרונות״, ספרה ״חושבים טוב״ נמכר ביותר מ־80,000 עותקים וזכה בפרסי הזהב והפלטינה, והפודקאסט שלה, ״חושבים טוב״, צבר יותר מ־20 מיליון האזנות וצפיות. יהודית הרצתה יותר מאלף הרצאות וסדנאות בארגונים כמו Google, Intel, Meta, Amdocs ו-Mobileye, בעברית ובאנגלית.</p><button class="copy" data-copy="bioLong">העתקת הטקסט</button></div></details>
-      <details><summary>תמונות להזמנה ולפרסום</summary><div><div class="shots" id="shots"></div></div></details>
-      <details><summary>תקצירי ההרצאות והקטלוג</summary><div><p>תקציר קצר לכל הרצאה נמצא בעמוד ההרצאה עצמה, וכל ההרצאות מרוכזות בקטלוג.</p><a class="copy" href="media/judith-katz-catalog-2026.pdf" download="יהודית כץ - קטלוג לארגונים 2026-2027.pdf" style="text-decoration:none">להורדת הקטלוג (PDF)</a></div></details>
-      <details><summary>רשימה טכנית</summary><div><ul>
-        <li>מסך או מקרן עם חיבור HDMI או VGA למחשב מק</li>
-        <li>מיקרופון אלחוטי, וסאונד שמתחבר למחשב (יש סרטונים בהרצאה)</li>
-        <li>יהודית מגיעה כ-45 דקות לפני לבדיקה טכנית</li>
-        <li>בהרצאות עם תרגול: דף ועט לכל משתתף</li>
-        <li>אונליין: עדיף Zoom, זימון ל-hi@judithkatz.me, ובדיקה 15 דקות לפני עם הרשאת co-host</li>
-      </ul></div></details>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec" id="news" style="background:var(--cream2)">
   <div class="wrap newsw">
@@ -738,7 +725,7 @@ footer a{color:var(--onDark2)}
 </div>
 <footer class="dark"><div class="wrap">
   <span>יהודית כץ · פסיכולוגיה פרקטית מבוססת מחקר</span>
-  <span><a href="https://www.judithkatz.me/">judithkatz.me</a> · <a href="https://podcast.judithkatz.me/">הפודקאסט</a> · <a href="https://book.judithkatz.me/">הספר</a> · <a href="mailto:office@judithkatz.me">office@judithkatz.me</a> · 050-5260526</span>
+  <span><a href="https://www.judithkatz.me/">judithkatz.me</a> · <a href="https://podcast.judithkatz.me/">הפודקאסט</a> · <a href="https://book.judithkatz.me/">הספר</a> · <a href="kit/">למארגנים</a> · <a href="mailto:office@judithkatz.me">office@judithkatz.me</a> · 050-5260526</span>
 </div></footer>
 
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="bg" data-dclose="1"></div><div class="pane" id="pane"></div></div>
@@ -913,10 +900,12 @@ renderWorlds('all');
 
 /* videos */
 $('vids').innerHTML=VIDS.map(v=>'<button type="button" class="vid" data-vid="'+v[0]+'"><div class="th"><img src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></div><b>'+esc(v[1])+'</b><span>'+esc(v[2])+'</span></button>').join('');
+$('vidsN').textContent='('+VIDS.length+')';$('vidsBtn').addEventListener('click',()=>{const o=$('vids').hidden;$('vids').hidden=!o;$('vidsBtn').setAttribute('aria-expanded',o);if(o)gc('סרטונים: פתיחת הרצאות מלאות')});
 
 /* books */
 function bk(){const n=+$('bk').value;$('bkn').textContent=n;$('bkt').innerHTML='עד '+(n*45).toLocaleString('he-IL')+' ₪ + מע״מ <small>· '+n+' עותקים. בכמויות גדולות המחיר לעותק יורד</small>'}
 $('bk').addEventListener('input',bk);bk();
+$('bkopen').addEventListener('click',()=>{$('bookcalc').open=true});
 $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספרים לבקשה');$('bkadd').textContent='✓ נוסף לבקשה'});
 
 /* header + numbers */
@@ -927,7 +916,7 @@ $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספ�
  const run=el=>{const to=+el.dataset.count,suf=el.dataset.suf||'';if(still){el.textContent=fmt(to,suf);return}const t0=performance.now(),D=1400;
    const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(to*e),suf);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){run(en.target);io.unobserve(en.target)}}),{threshold:.4});els.forEach(e=>{e.textContent='0';io.observe(e)})}else els.forEach(run);
- $('shots').innerHTML=SHOTS.map(([f,c])=>'<a href="media/'+f+'.jpg" download><img src="media/'+f+(f.startsWith('kit/')?'_t':'')+'.jpg" alt="'+esc(c)+'" loading="lazy"><span>'+esc(c)+'</span></a>').join('');
+ 
 })();
 /* gifts, reels, newsletter */
 $('seriesBtn').addEventListener('click',()=>{setPath('org');$('more').open=true;const c=document.querySelector('#form input[value="סדרה שנתית"]');if(c)c.checked=true;const m=document.querySelector('#form [name=msg]');if(m&&!m.value.includes('סדרה'))m.value=(m.value?m.value+'\n':'')+'מעוניינים בסדרה שנתית. האתגר המרכזי שלנו: ';gc('סדרה שנתית');$('request').scrollIntoView({behavior:'smooth'})});
@@ -951,7 +940,7 @@ const PATHS={
  public:{lead:'פנייה לאירוע לקהל הרחב',note:'<b>לאירועים לתושבים ולקהל הרחב</b> אנחנו עובדים במחיר קבוע לאירוע, ומספקים חומרי שיווק מוכנים: ביו, תמונות וטקסט להזמנה (בערכה למארגנים, למטה).'},
  small:{lead:'פנייה מקהילה או עמותה',note:'<b>גם בתקציב מצומצם יש אפשרויות:</b><ul><li>הרצאה בזום, שחוסכת נסיעה והפקה</li><li>צפייה בהרצאה מוקלטת לקבוצה שלכם</li><li>ספרים לקבוצה, 49 ₪ לעותק</li><li>הצטרפות להרצאה פתוחה באזור שלכם (<a href="#public">ההרצאות הקרובות</a>)</li></ul>'},
  me:{lead:'פנייה ממשתתף/ת',note:'<b>רוצים לבוא לשמוע?</b><ul><li><a href="#public">ההרצאות הפתוחות הקרובות</a>, עם קישור לכרטיסים</li><li><b>הרצאות אונליין פתוחות:</b> אפשר להצטרף מכל מקום. הן מתפרסמות בניוזלטר, <a href="https://podcast.judithkatz.me/#news">להצטרפות</a></li><li><b>רוצים את יהודית בעיר שלכם?</b> ספרו עליה למתנ״ס, לספרייה או לוועד, או השאירו כאן את פרטי איש הקשר שם ואנחנו נפנה אליהם</li></ul>'},
- agency:{lead:'פנייה מסוכנות מרצים',note:'<b>לסוכנויות:</b> הביו, התמונות, הקטלוג העדכני והרשימה הטכנית נמצאים ב<a href="#kit">ערכה למארגנים</a>. לכל הרצאה יש גם קישור ישיר עם תקציר והמלצות, שאפשר לשלוח ללקוח.'}};
+ agency:{lead:'פנייה מסוכנות מרצים',note:'<b>לסוכנויות:</b> הביו, התמונות, הקטלוג העדכני והרשימה הטכנית נמצאים ב<a href="kit/">ערכה למארגנים</a>. לכל הרצאה יש גם קישור ישיר עם תקציר והמלצות, שאפשר לשלוח ללקוח.'}};
 let PATH='org';
 function setPath(k){PATH=k;document.querySelectorAll('[data-path]').forEach(b=>b.setAttribute('aria-checked',b.dataset.path===k));
   $('pathNote').innerHTML=PATHS[k].note;document.querySelectorAll('#form [data-p]').forEach(el=>el.classList.toggle('off',el.dataset.p.split(' ').indexOf(k)<0));
