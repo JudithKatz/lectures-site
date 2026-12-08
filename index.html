@@ -268,7 +268,11 @@ h1,h2,h3{font-family:var(--h);margin:0;line-height:1.1;letter-spacing:-.01em}
 .occ button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-family:var(--h);font-weight:500;font-size:15px;background:transparent}
 .occ button[aria-pressed="true"]{background:var(--aub);color:var(--cream2);border-color:var(--aub)}
 .occ button:focus-visible{outline:3px solid var(--gold)}
-.result{margin-top:34px}
+.result{margin-top:34px;scroll-margin-top:84px}
+.result .rhint{margin:-6px 0 14px;font-size:15px;color:var(--ink2)}
+.result.flash h3{animation:fl 1.2s ease-out}
+@keyframes fl{0%{background:var(--peach)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.result.flash h3{animation:none}}
 .result:empty{display:none}
 .result h3{font-size:22px;font-weight:800;margin-bottom:14px}
 .picks{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
@@ -849,17 +853,19 @@ const F={need:null,occ:null};
 $('need').innerHTML=NEEDS.map(n=>'<button type="button" data-need="'+n.id+'" aria-pressed="false"><b>'+esc(n.t)+'</b><span>'+esc(n.s)+'</span></button>').join('');
 $('occ').insertAdjacentHTML('beforeend',OCC.map(o=>'<button type="button" data-occ="'+o.id+'" aria-pressed="false">'+esc(o.t)+'</button>').join(''));
 function score(x){let s=(x.need[F.need]||0)*10;if(F.occ)s+=(x.occ[F.occ]||0)*4;s+=x.pop===1?3:x.pop===2?1.5:0;return s}
+function toResult(){const r=$('result');if(!r.firstChild)return;const t=r.getBoundingClientRect().top;if(t<90||t>innerHeight*.55){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:scrollY+t-84,behavior:rm?'auto':'smooth'})}r.classList.remove('flash');void r.offsetWidth;r.classList.add('flash')}
 function renderResult(){
   document.querySelectorAll('[data-need]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.need===F.need));
   document.querySelectorAll('[data-occ]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.occ===F.occ));
   if(!F.need){$('result').innerHTML='';return}
   const r=L.filter(x=>x.need[F.need]).sort((a,b)=>score(b)-score(a)).slice(0,3);
-  $('result').innerHTML='<h3>ההרצאות שהכי מתאימות לכם</h3><div class="picks">'+r.map((x,i)=>card(x,i===0?'top1':'',i===0?'ההתאמה הכי טובה':null)).join('')+'</div>';
+  const nt=NEEDS.find(x=>x.id===F.need).t;
+  $('result').innerHTML='<h3>ההרצאות שהכי מתאימות לכם</h3><p class="rhint">בחרתם: '+esc(nt)+'. אפשר לדייק עוד עם סוג האירוע למעלה.</p><div class="picks">'+r.map((x,i)=>card(x,i===0?'top1':'',i===0?'ההתאמה הכי טובה':null)).join('')+'</div>';
   sync();
 }
 document.addEventListener('click',e=>{
-  const n=e.target.closest('[data-need]');if(n){F.need=F.need===n.dataset.need?null:n.dataset.need;renderResult();if(F.need)gc('צורך: '+NEEDS.find(x=>x.id===F.need).t);return}
-  const o=e.target.closest('[data-occ]');if(o){F.occ=F.occ===o.dataset.occ?null:o.dataset.occ;renderResult();return}
+  const n=e.target.closest('[data-need]');if(n){F.need=F.need===n.dataset.need?null:n.dataset.need;renderResult();if(F.need){gc('צורך: '+NEEDS.find(x=>x.id===F.need).t);toResult()}return}
+  const o=e.target.closest('[data-occ]');if(o){F.occ=F.occ===o.dataset.occ?null:o.dataset.occ;renderResult();if(F.need)toResult();return}
   const a=e.target.closest('[data-add]');if(a){toggle(a.dataset.add);return}
   const op=e.target.closest('[data-open]');if(op){openL(op.dataset.open);return}
   if(e.target.closest('[data-dclose]')){closeL();return}
