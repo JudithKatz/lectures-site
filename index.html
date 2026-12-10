@@ -569,7 +569,7 @@ footer a{color:var(--onDark2)}
     <h2 id="gifts" class="h2b">מתנה לעובדים</h2>
     <p class="lede">לחג, ליום הולדת, ללידה או לסיום פרויקט. מתנה שממשיכה לעבוד גם אחרי שפותחים אותה.</p>
     <div class="gifts">
-      <div class="gift"><h3>הספר ״חושבים טוב״</h3><p>רב-המכר, לכל עובד או לצוות שלם. 45&nbsp;₪ + מע״מ לעותק.</p><a class="btn ink" href="#bookcalc" id="bkopen">כמה עותקים?</a></div>
+      <div class="gift"><h3>הספר ״חושבים טוב״</h3><p>רב-המכר, לכל עובד או לצוות שלם. 49&nbsp;₪ + מע״מ לעותק.</p><a class="btn ink" href="#bookcalc" id="bkopen">כמה עותקים?</a></div>
       <div class="gift"><h3>כרטיסים להרצאה פתוחה</h3><p>לפנק את הצוות בערב הרצאה של יהודית, באחת ההרצאות הפתוחות הקרובות.</p><button class="btn ink" type="button" data-gift="כרטיסים להרצאה פתוחה כמתנה לעובדים">לבקשת הצעה</button></div>
       <div class="gift"><h3>הרצאה מוקלטת</h3><p>גישה לצפייה בהרצאה מלאה של יהודית, לכל העובדים, למשך חודש. מתאים גם לצוותים מפוזרים.</p><button class="btn ink" type="button" data-gift="הרצאה מוקלטת לעובדים">לבקשת הצעה</button></div>
     </div>
@@ -577,7 +577,7 @@ footer a{color:var(--onDark2)}
       <img src="https://static.wixstatic.com/media/102468_732bd56a00eb486e94da2631adee551a~mv2.jpg/v1/fill/w_300,h_450,al_c,q_85/book.jpg" alt="כריכת הספר חושבים טוב" loading="lazy">
       <div>
         <h3>ספר לכל משתתף</h3>
-        <p class="bkp">רב-המכר ״חושבים טוב״ ברכישה מרוכזת: 45&nbsp;₪ + מע״מ לעותק.</p>
+        <p class="bkp">רב-המכר ״חושבים טוב״ ברכישה מרוכזת: 49&nbsp;₪ + מע״מ לעותק.</p>
         <label for="bk">כמה עותקים? <output id="bkn">60</output></label>
         <input type="range" id="bk" min="10" max="500" step="10" value="60">
         <div class="tot" id="bkt"></div>
@@ -903,7 +903,7 @@ $('vids').innerHTML=VIDS.map(v=>'<button type="button" class="vid" data-vid="'+v
 $('vidsN').textContent='('+VIDS.length+')';$('vidsBtn').addEventListener('click',()=>{const o=$('vids').hidden;$('vids').hidden=!o;$('vidsBtn').setAttribute('aria-expanded',o);if(o)gc('סרטונים: פתיחת הרצאות מלאות')});
 
 /* books */
-function bk(){const n=+$('bk').value;$('bkn').textContent=n;$('bkt').innerHTML='עד '+(n*45).toLocaleString('he-IL')+' ₪ + מע״מ <small>· '+n+' עותקים</small>'}
+function bk(){const n=+$('bk').value;$('bkn').textContent=n;$('bkt').innerHTML='עד '+(n*49).toLocaleString('he-IL')+' ₪ + מע״מ <small>· '+n+' עותקים</small>'}
 $('bk').addEventListener('input',bk);bk();
 $('bkopen').addEventListener('click',()=>{$('bookcalc').open=true});
 $('bkadd').addEventListener('click',()=>{S.books=+$('bk').value;sync();gc('ספרים לבקשה');$('bkadd').textContent='✓ נוסף לבקשה'});
